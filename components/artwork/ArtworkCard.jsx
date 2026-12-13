@@ -37,7 +37,7 @@ export default function ArtworkCard({ artwork }) {
 
   const hasSecondaryImage = artwork.images && artwork.images.length > 1;
   const rawImage = isHovered && hasSecondaryImage ? artwork.images[1] : (artwork.images && artwork.images[0]) || artwork.image;
-  const currentImage = getImageUrl(rawImage);
+  const currentImage = getImageUrl(rawImage, { width: 600 });
 
   const handleQuickView = (e) => {
     e.preventDefault();
@@ -80,6 +80,7 @@ export default function ArtworkCard({ artwork }) {
             alt={artwork.title}
             className="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
         </Link>
 

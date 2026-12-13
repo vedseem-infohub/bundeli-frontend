@@ -183,9 +183,14 @@ export default function ArtworkDetailPage() {
             {/* Main Image with Zoom Trigger */}
             <div className="relative aspect-4/5 w-full bg-[#E9DFCD] rounded-sm overflow-hidden shadow-2xl border border-[#B89555]/30 group">
               <img
-                src={getImageUrl(artwork.images[activeImageIndex] || artwork.images[0])}
+                src={getImageUrl(artwork.images[activeImageIndex] || artwork.images[0], {
+                  width: 1200,
+                  quality: "q_auto:best",
+                })}
                 alt={artwork.title}
                 className="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-105"
+                fetchPriority="high"
+                decoding="async"
                 onClick={() => setIsFullscreen(true)}
               />
 
@@ -226,7 +231,13 @@ export default function ArtworkDetailPage() {
                       : "border-[#B89555]/30 opacity-70 hover:opacity-100"
                       }`}
                   >
-                    <img src={getImageUrl(img)} alt="Angle preview" className="w-full h-full object-cover" />
+                    <img
+                      src={getImageUrl(img, { width: 200 })}
+                      alt="Angle preview"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </button>
                 ))}
               </div>
@@ -589,9 +600,13 @@ export default function ArtworkDetailPage() {
             <X className="w-6 h-6" />
           </button>
           <img
-            src={getImageUrl(artwork.images[activeImageIndex] || artwork.images[0])}
+            src={getImageUrl(artwork.images[activeImageIndex] || artwork.images[0], {
+              width: 1800,
+              quality: "q_auto:best",
+            })}
             alt={artwork.title}
             className="max-h-[90vh] max-w-[90vw] object-contain rounded-xs shadow-2xl"
+            decoding="async"
           />
         </div>
       )}

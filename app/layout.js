@@ -9,7 +9,7 @@ import SearchOverlay from "@/components/ui/SearchOverlay";
 import ToastContainer from "@/components/ui/ToastContainer";
 
 export const metadata = {
-  title: "Bundeli Kalavrat | Premium Indian Art & Cultural Heritage Gallery",
+  title: "Bundelikalavritt | Premium Indian Art & Cultural Heritage Gallery",
   description:
     "Discover authentic Bundelkhand & Indian art, handcrafted masterpieces, folk paintings, and sculptures connecting heritage with discerning art collectors worldwide.",
 };
@@ -18,6 +18,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased">
       <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

@@ -59,7 +59,11 @@ export default function ExploreCategories() {
         {/* Full-Rounded Category Cards Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-40 justify-items-center">
           {categoriesList.map((cat, idx) => {
-            const catImg = getImageUrl(cat.image || cat);
+            const catImg = getImageUrl(cat.image || cat, {
+              width: 480,
+              height: 480,
+              crop: "c_fill,g_auto",
+            });
             const artworkCount = cat.artworkCount || 0;
 
             return (
@@ -76,6 +80,8 @@ export default function ExploreCategories() {
                       src={catImg}
                       alt={cat.name}
                       className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-115"
+                      loading="eager"
+                      decoding="async"
                     />
                     {/* Luxury Cultural Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/85 via-[#292522]/45 to-[#292522]/20 group-hover:from-[#682C2C]/90 group-hover:via-[#682C2C]/50 transition-all duration-500" />

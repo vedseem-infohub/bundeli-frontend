@@ -31,8 +31,8 @@ export default function HeroBanner() {
             const mapped = (activeOnly.length > 0 ? activeOnly : backendBanners).map(
               (b, idx) => ({
                 id: b._id || b.id || `b-${idx}`,
-                image: getImageUrl(b.image || b),
-                alt: b.alt || b.title || "Bundeli Kalavrat Cultural Art Banner",
+                image: getImageUrl(b.image || b, { width: 1600 }),
+                alt: b.alt || b.title || "Bundelikalavritt Cultural Art Banner",
                 link: b.link || "",
               })
             );
@@ -197,17 +197,15 @@ export default function HeroBanner() {
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
-      className={`relative w-full h-[60vh] sm:h-[75vh] lg:h-[85vh] min-h-[420px] max-h-[850px] bg-[#292522] overflow-hidden select-none focus:outline-hidden ${
-        isDragging ? "cursor-grabbing" : "cursor-grab"
-      }`}
+      className={`relative w-full h-[60vh] sm:h-[75vh] lg:h-[85vh] min-h-[420px] max-h-[850px] bg-[#292522] overflow-hidden select-none focus:outline-hidden ${isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
       style={{ touchAction: "pan-y" }}
-      aria-label="Bundeli Kalavrat Hero Carousel"
+      aria-label="Bundelikalavritt Hero Carousel"
     >
       {/* Horizontal Sliding Track for Smooth Drag & Swipe */}
       <div
-        className={`flex w-full h-full ${
-          isDragging ? "transition-none" : "transition-transform duration-700 ease-out"
-        }`}
+        className={`flex w-full h-full ${isDragging ? "transition-none" : "transition-transform duration-700 ease-out"
+          }`}
         style={{
           transform: `translateX(calc(-${currentSlide * 100}% + ${dragOffset}px))`,
         }}
@@ -220,6 +218,8 @@ export default function HeroBanner() {
               className="w-full h-full object-cover object-center pointer-events-none select-none"
               draggable={false}
               loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "low"}
+              decoding={index === 0 ? "sync" : "async"}
             />
           );
 
@@ -295,11 +295,10 @@ export default function HeroBanner() {
                 e.stopPropagation();
                 goToSlide(idx);
               }}
-              className={`h-2 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === currentSlide
+              className={`h-2 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlide
                   ? "w-7 sm:w-9 bg-[#B89555] shadow-sm"
                   : "w-2 sm:w-2.5 bg-[#F8F4EA]/40 hover:bg-[#F8F4EA]/80"
-              }`}
+                }`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}

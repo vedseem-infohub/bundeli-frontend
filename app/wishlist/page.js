@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
+import { getImageUrl } from "@/lib/api";
 import { Heart, Trash2, ArrowRight, ChevronRight, Sparkles, Check } from "lucide-react";
 
 // Crisp WhatsApp SVG Icon
@@ -88,9 +89,11 @@ export default function WishlistPage() {
                     <div className="relative aspect-4/5 w-full overflow-hidden bg-[#E9DFCD]">
                       <Link href={`/art/${artwork.slug}`}>
                         <img
-                          src={artwork.images[0]}
+                          src={getImageUrl(artwork.images || artwork.image, { width: 600 })}
                           alt={artwork.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </Link>
                       <button

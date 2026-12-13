@@ -43,7 +43,7 @@ export function AppProvider({ children }) {
 
   // Atelier Contact & Social Media Links (dynamic from Admin Panel)
   const [contactInfo, setContactInfo] = useState({
-    name: "Bundeli Kalavrat Atelier",
+    name: "Bundelikalavritt Atelier",
     atelierTitle: "Bundeli Royal Atelier Master & Senior Conservator",
     email: "curator@bundelikalavrat.com",
     phone: "+91 7686 288 411",
@@ -80,7 +80,7 @@ export function AppProvider({ children }) {
           setContactInfo(data);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       isMounted = false;
     };
@@ -225,7 +225,7 @@ export function AppProvider({ children }) {
             price: artwork.price,
             channel: "Direct Selection",
           }),
-        }).catch(() => {});
+        }).catch(() => { });
       } catch (err) {
         // Non-blocking
       }
@@ -276,7 +276,7 @@ export function AppProvider({ children }) {
             price: artwork.price,
             channel: "WhatsApp",
           }),
-        }).catch(() => {});
+        }).catch(() => { });
       } catch (err) {
         // Non-blocking
       }
@@ -518,7 +518,7 @@ export function AppProvider({ children }) {
         if (data.token) {
           localStorage.setItem("bk_token", data.token);
         }
-        addToast(data.message || `Welcome to Bundeli Kalavrat, ${name}! Your account is ready.`, "success");
+        addToast(data.message || `Welcome to Bundelikalavritt, ${name}! Your account is ready.`, "success");
         return { success: true, user: newUser, token: data.token };
       } else {
         const errMsg = data.message || "Registration failed. Please check your details.";

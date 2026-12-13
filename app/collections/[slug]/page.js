@@ -101,9 +101,11 @@ export default function CollectionDetailPage() {
         <div className="relative rounded-sm overflow-hidden shadow-2xl border border-[#B89555]/30">
           <div className="relative h-72 sm:h-96 w-full">
             <img
-              src={getImageUrl(collection.bannerImage || collection.coverImage)}
+              src={getImageUrl(collection.bannerImage || collection.coverImage, { width: 1400 })}
               alt={collection.title}
               className="w-full h-full object-cover"
+              fetchPriority="high"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#292522] via-[#292522]/70 to-[#292522]/30" />
           </div>

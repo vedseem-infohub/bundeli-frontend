@@ -84,9 +84,11 @@ export default function NewsSection() {
             <div className="lg:col-span-7 bg-[#F8F4EA] border border-[#B89555]/30 rounded-sm overflow-hidden shadow-art hover:shadow-art-hover transition-all duration-500 flex flex-col justify-between group">
               <div className="relative aspect-16/10 w-full overflow-hidden bg-[#E9DFCD]">
                 <img
-                  src={getImageUrl(featuredNews.image || featuredNews)}
+                  src={getImageUrl(featuredNews.image || featuredNews, { width: 900 })}
                   alt={featuredNews.title}
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/90 via-[#292522]/40 to-transparent" />
 
@@ -123,7 +125,7 @@ export default function NewsSection() {
 
                 <div className="absolute bottom-4 left-4 right-4 text-[#F8F4EA] pointer-events-none">
                   <span className="text-[11px] font-sans text-[#B89555] font-semibold tracking-wide block mb-1">
-                    {featuredNews.outlet || "Bundeli Kalavrat Press"}
+                    {featuredNews.outlet || "Bundelikalavritt Press"}
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold leading-snug drop-shadow-sm group-hover:text-white transition-colors">
                     {featuredNews.title}
@@ -184,9 +186,15 @@ export default function NewsSection() {
                 {/* Thumbnail with optional Video Play Trigger */}
                 <div className="relative w-20 sm:w-24 h-20 sm:h-24 shrink-0 rounded-xs overflow-hidden bg-[#E9DFCD]">
                   <img
-                    src={getImageUrl(news.image || news)}
+                    src={getImageUrl(news.image || news, {
+                      width: 240,
+                      height: 240,
+                      crop: "c_fill,g_auto",
+                    })}
                     alt={news.title}
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                    decoding="async"
                   />
 
                   {news.video && (

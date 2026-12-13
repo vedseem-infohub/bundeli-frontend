@@ -265,9 +265,11 @@ export default function SearchOverlay() {
                           className="flex gap-4 p-3 rounded-sm bg-[#292522] border border-[#F8F4EA]/10 hover:border-[#B89555] transition-all group"
                         >
                           <img
-                            src={getImageUrl(art.images || art.image)}
+                            src={getImageUrl(art.images || art.image, { width: 200 })}
                             alt={art.title}
                             className="w-16 h-20 object-cover rounded-sm shrink-0 group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            decoding="async"
                           />
                           <div className="flex flex-col justify-center min-w-0">
                             <span className="text-[10px] uppercase tracking-wider text-[#B89555]">
@@ -303,9 +305,15 @@ export default function SearchOverlay() {
                           className="flex items-center gap-4 p-3 rounded-sm bg-[#292522] border border-[#F8F4EA]/10 hover:border-[#B89555] transition-all group"
                         >
                           <img
-                            src={getImageUrl(artist.avatar || artist.image)}
+                            src={getImageUrl(artist.avatar || artist.image, {
+                              width: 160,
+                              height: 160,
+                              crop: "c_fill,g_auto",
+                            })}
                             alt={artist.name}
                             className="w-14 h-14 rounded-full object-cover shrink-0 border border-[#B89555]/50"
+                            loading="lazy"
+                            decoding="async"
                           />
                           <div>
                             <h5 className="text-sm font-serif text-[#F8F4EA] group-hover:text-[#B89555] transition-colors">

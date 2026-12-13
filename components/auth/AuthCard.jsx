@@ -155,7 +155,7 @@ export default function AuthCard({ initialMode = "login" }) {
           Welcome back, {user.name || user.email || "Esteemed Patron"}
         </h2>
         <p className="font-sans text-sm text-[#72765A] mb-8 max-w-md mx-auto">
-          You are currently signed in to your Bundeli Kalavrat portfolio with{" "}
+          You are currently signed in to your Bundelikalavritt portfolio with{" "}
           <strong className="text-[#292522]">{user.email}</strong>.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -184,9 +184,11 @@ export default function AuthCard({ initialMode = "login" }) {
           {/* Background Artwork */}
           <div className="absolute inset-0 z-0">
             <img
-              src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=85"
+              src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=900&q=80"
               alt="Bundelkhand Royal Art"
               className="w-full h-full object-cover object-center opacity-30 transform scale-105"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#292522] via-[#292522]/85 to-[#292522]/60" />
             <div className="absolute inset-0 bg-radial from-transparent to-[#292522]/80" />
@@ -200,7 +202,7 @@ export default function AuthCard({ initialMode = "login" }) {
               </div>
               <div>
                 <span className="font-serif font-bold text-base tracking-widest text-[#F8F4EA] block leading-tight">
-                  BUNDELI KALAVRAT
+                  Bundelikalavritt
                 </span>
                 <span className="text-[9px] uppercase tracking-[0.25em] text-[#B89555] font-sans font-semibold block">
                   Heritage Art Gallery
@@ -716,7 +718,7 @@ export default function AuthCard({ initialMode = "login" }) {
                     className="mt-0.5 w-4 h-4 rounded-xs border-[#B89555]/50 text-[#682C2C] focus:ring-[#B89555]"
                   />
                   <span className="font-sans text-xs text-[#292522]/80 leading-tight">
-                    I accept the Bundeli Kalavrat{" "}
+                    I accept the Bundelikalavritt{" "}
                     <span className="text-[#682C2C] underline">Collector Terms</span> &{" "}
                     <span className="text-[#682C2C] underline">Authenticity Guarantee</span>.
                   </span>

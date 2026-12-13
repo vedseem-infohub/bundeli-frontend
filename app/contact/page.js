@@ -78,7 +78,7 @@ export default function ContactPage() {
             CURATOR ADVISORY & VISITS
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#292522] mt-2">
-            Connect with Bundeli Kalavrat
+            Connect with Bundelikalavritt
           </h1>
           <p className="text-xs sm:text-sm text-[#292522]/75 max-w-2xl mt-3 leading-relaxed font-light">
             Whether inquiring about rare Orchha frescoes, custom commissioned temple bronzes, architectural consultations, or scheduling a private viewing at our heritage atelier in Orchha.

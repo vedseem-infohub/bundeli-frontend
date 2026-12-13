@@ -74,7 +74,7 @@ export default function CelebrityPaintings() {
         {/* Celebrity Acquisitions Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {celebritiesList.map((item, idx) => {
-            const itemImg = getImageUrl(item.image || item);
+            const itemImg = getImageUrl(item.image || item, { width: 700 });
             return (
               <div
                 key={item._id || item.id || idx}
@@ -87,6 +87,7 @@ export default function CelebrityPaintings() {
                     alt={item.artworkTitle}
                     className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/85 via-[#292522]/30 to-transparent" />
 

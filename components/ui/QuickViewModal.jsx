@@ -73,9 +73,10 @@ export default function QuickViewModal() {
         <div className="w-full md:w-1/2 p-6 bg-[#F4EFE6] flex flex-col justify-between">
           <div className="relative aspect-4/5 w-full overflow-hidden rounded-sm bg-[#E9DFCD] border border-[#B89555]/20 group">
             <img
-              src={getImageUrl(artwork.images[activeImageIndex] || artwork.images[0])}
+              src={getImageUrl(artwork.images[activeImageIndex] || artwork.images[0], { width: 900 })}
               alt={artwork.title}
               className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              decoding="async"
             />
             {artwork.isNew && (
               <span className="absolute top-3 left-3 bg-[#682C2C] text-[#F8F4EA] text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1">
@@ -99,7 +100,13 @@ export default function QuickViewModal() {
                   className={`w-14 h-16 rounded-sm overflow-hidden border-2 transition-all shrink-0 ${activeImageIndex === idx ? "border-[#682C2C]" : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                 >
-                  <img src={getImageUrl(img)} alt="Thumbnail" className="w-full h-full object-cover" />
+                  <img
+                    src={getImageUrl(img, { width: 160 })}
+                    alt="Thumbnail"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
               ))}
             </div>

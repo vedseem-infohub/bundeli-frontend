@@ -68,9 +68,15 @@ export default function ArtistsSection() {
                 {/* Portrait */}
                 <div className="relative aspect-square w-full rounded-sm overflow-hidden mb-4 bg-[#E9DFCD] border border-[#B89555]/30">
                   <img
-                    src={getImageUrl(artist.avatar || artist.image)}
+                    src={getImageUrl(artist.avatar || artist.image, {
+                      width: 500,
+                      height: 500,
+                      crop: "c_fill,g_auto",
+                    })}
                     alt={artist.name}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/60 via-transparent to-transparent" />
                   <span className="absolute bottom-2.5 left-2.5 bg-[#292522]/80 backdrop-blur-xs text-[#F8F4EA] text-[10px] font-semibold px-2 py-0.5 rounded-xs">

@@ -90,18 +90,25 @@ export default function ArtistDetailPage() {
         <div className="bg-[#F4EFE6] rounded-sm border border-[#B89555]/30 overflow-hidden shadow-xl">
           <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-[#292522]">
             <img
-              src={getImageUrl(artist.coverImage || artist.bannerImage || artist.avatar)}
+              src={getImageUrl(artist.coverImage || artist.bannerImage || artist.avatar, { width: 1400 })}
               alt={artist.name}
               className="w-full h-full object-cover opacity-60"
+              fetchPriority="high"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#292522] via-[#292522]/60 to-transparent" />
           </div>
 
           <div className="px-6 sm:px-10 pb-10 pt-0 relative -mt-20 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
             <img
-              src={getImageUrl(artist.avatar || artist.image)}
+              src={getImageUrl(artist.avatar || artist.image, {
+                width: 400,
+                height: 400,
+                crop: "c_fill,g_auto",
+              })}
               alt={artist.name}
               className="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-[#F8F4EA] shadow-2xl shrink-0"
+              decoding="async"
             />
 
             <div className="space-y-3 flex-1 text-[#292522]">
@@ -208,9 +215,15 @@ export default function ArtistDetailPage() {
                 className="group flex gap-4 p-4 bg-[#F4EFE6] border border-[#B89555]/20 hover:border-[#682C2C] rounded-sm transition-all"
               >
                 <img
-                  src={getImageUrl(other.avatar || other.image)}
+                  src={getImageUrl(other.avatar || other.image, {
+                    width: 200,
+                    height: 200,
+                    crop: "c_fill,g_auto",
+                  })}
                   alt={other.name}
                   className="w-16 h-16 rounded-full object-cover border border-[#B89555]/40 shrink-0"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="space-y-1">
                   <h4 className="font-serif text-base font-bold text-[#292522] group-hover:text-[#682C2C] transition-colors">

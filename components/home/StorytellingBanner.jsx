@@ -10,9 +10,11 @@ export default function StorytellingBanner() {
       {/* Background Photography with atmospheric overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=2000&q=90"
+          src="https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=1400&q=80"
           alt="Ancient Orchha palace chhatris at twilight"
           className="w-full h-full object-cover object-center opacity-30 transform scale-105"
+          loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#292522] via-[#292522]/90 to-[#292522]/70" />
       </div>
@@ -36,7 +38,7 @@ export default function StorytellingBanner() {
           </p>
 
           <p className="text-xs sm:text-sm text-[#E9DFCD]/80 leading-relaxed max-w-2xl">
-            When you bring a Bundeli Kalavrat piece into your home, you are not merely decorating a wall—you are providing dignified livelihood to generational artisan families and securing ancient knowledge systems for the next century.
+            When you bring a Bundelikalavritt piece into your home, you are not merely decorating a wall—you are providing dignified livelihood to generational artisan families and securing ancient knowledge systems for the next century.
           </p>
 
           <div className="pt-4 flex flex-wrap gap-4 items-center">

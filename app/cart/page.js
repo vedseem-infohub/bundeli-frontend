@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
+import { getImageUrl } from "@/lib/api";
 import {
   Trash2,
   ArrowRight,
@@ -84,7 +85,7 @@ export default function CartPage() {
                 No Artworks Selected Yet
               </h3>
               <p className="text-xs text-[#292522]/70 mt-2 leading-relaxed">
-                Bundeli Kalavrat is an authentic showcase portfolio. Select the paintings, murals, or sculptures you would like our master artisans to create, and connect directly with us on WhatsApp.
+                Bundelikalavritt is an authentic showcase portfolio. Select the paintings, murals, or sculptures you would like our master artisans to create, and connect directly with us on WhatsApp.
               </p>
             </div>
             <Link
@@ -119,9 +120,11 @@ export default function CartPage() {
                   >
                     <div className="flex gap-4 items-center">
                       <img
-                        src={item.artwork.images[0]}
+                        src={getImageUrl(item.artwork.images || item.artwork.image, { width: 300 })}
                         alt={item.artwork.title}
                         className="w-20 h-24 sm:w-24 sm:h-28 object-cover rounded-sm border border-[#B89555]/30 shrink-0"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <div className="space-y-1">
                         <span className="text-[10px] uppercase tracking-wider text-[#B89555] font-semibold">

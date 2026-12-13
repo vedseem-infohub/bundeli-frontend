@@ -147,9 +147,10 @@ export default function EnquiryModal() {
             {/* Artwork snippet */}
             <div className="flex gap-4 p-3 bg-[#F4EFE6] rounded-sm border border-[#B89555]/20 mb-5">
               <img
-                src={getImageUrl(artwork.images || artwork.image)}
+                src={getImageUrl(artwork.images || artwork.image, { width: 240 })}
                 alt={artwork.title}
                 className="w-16 h-20 object-cover rounded-sm border border-[#B89555]/20 shrink-0"
+                decoding="async"
               />
               <div className="flex flex-col justify-center">
                 <span className="text-[10px] uppercase tracking-wider text-[#B89555] font-semibold">

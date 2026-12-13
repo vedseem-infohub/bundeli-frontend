@@ -66,7 +66,7 @@ export default function JournalPage() {
             ESSAYS & DISPATCHES
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#292522] mt-2">
-            The Bundeli Kalavrat Journal
+            The Bundelikalavritt Journal
           </h1>
           <p className="text-xs sm:text-sm text-[#292522]/75 max-w-2xl mt-3 leading-relaxed font-light">
             In-depth perspectives on Bundelkhand&apos;s palace murals, mineral pigment chemistry, sacred symbolism, and the living master artisans preserving India&apos;s visual culture.
@@ -106,9 +106,11 @@ export default function JournalPage() {
           <div className="bg-[#F4EFE6] border border-[#B89555]/30 rounded-sm overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-7 relative aspect-16/10 lg:aspect-auto">
               <img
-                src={getImageUrl(featuredArticle.coverImage || featuredArticle.image)}
+                src={getImageUrl(featuredArticle.coverImage || featuredArticle.image, { width: 1000 })}
                 alt={featuredArticle.title}
                 className="w-full h-full object-cover"
+                fetchPriority="high"
+                decoding="async"
               />
               <span className="absolute top-4 left-4 bg-[#682C2C] text-[#F8F4EA] text-[10px] uppercase font-semibold tracking-wider px-3 py-1">
                 Cover Story
@@ -122,10 +124,10 @@ export default function JournalPage() {
                     {featuredArticle.date ||
                       (featuredArticle.createdAt
                         ? new Date(featuredArticle.createdAt).toLocaleDateString("en-IN", {
-                            year: "numeric",
-                            month: "short",
-                            day: "numeric",
-                          })
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        })
                         : "Recent")}
                   </span>
                   <span>•</span>
@@ -151,7 +153,7 @@ export default function JournalPage() {
 
               <div className="pt-4 border-t border-[#B89555]/20 flex items-center justify-between">
                 <span className="text-xs text-[#292522]/60">
-                  By {featuredArticle.author || "Bundeli Kalavrat"}{" "}
+                  By {featuredArticle.author || "Bundelikalavritt"}{" "}
                   {featuredArticle.authorRole ? `(${featuredArticle.authorRole})` : ""}
                 </span>
                 <Link
@@ -173,11 +175,10 @@ export default function JournalPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-1.5 text-xs font-serif rounded-xs transition-colors capitalize ${
-                  selectedCategory === cat
+                className={`px-4 py-1.5 text-xs font-serif rounded-xs transition-colors capitalize ${selectedCategory === cat
                     ? "bg-[#682C2C] text-[#F8F4EA] font-semibold"
                     : "bg-[#F4EFE6] text-[#292522] hover:bg-[#E9DFCD] border border-[#B89555]/30"
-                }`}
+                  }`}
               >
                 {cat === "all" ? "All Essays" : cat}
               </button>
@@ -198,9 +199,11 @@ export default function JournalPage() {
                   className="block relative aspect-16/10 overflow-hidden bg-[#E9DFCD]"
                 >
                   <img
-                    src={getImageUrl(article.coverImage || article.image)}
+                    src={getImageUrl(article.coverImage || article.image, { width: 650 })}
                     alt={article.title}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="absolute top-3 left-3 bg-[#682C2C] text-[#F8F4EA] text-[10px] uppercase font-semibold tracking-wider px-2.5 py-0.5">
                     {article.category || "Heritage"}
@@ -214,10 +217,10 @@ export default function JournalPage() {
                         {article.date ||
                           (article.createdAt
                             ? new Date(article.createdAt).toLocaleDateString("en-IN", {
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric",
-                              })
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            })
                             : "Recent")}
                       </span>
                       <span>•</span>
@@ -234,7 +237,7 @@ export default function JournalPage() {
                   </div>
 
                   <div className="pt-3 border-t border-[#B89555]/20 flex items-center justify-between text-xs">
-                    <span className="text-[#292522]/60 truncate">{article.author || "Bundeli Kalavrat"}</span>
+                    <span className="text-[#292522]/60 truncate">{article.author || "Bundelikalavritt"}</span>
                     <Link
                       href={`/journal/${article.slug}`}
                       className="font-semibold uppercase tracking-wider text-[#682C2C] hover:text-[#B89555] flex items-center gap-1 transition-colors shrink-0"
