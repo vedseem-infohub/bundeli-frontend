@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { api } from "@/lib/api";
+import { api, getImageUrl } from "@/lib/api";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function FeaturedCollections() {
@@ -66,9 +66,11 @@ export default function FeaturedCollections() {
               className="group relative block w-full h-full min-h-[460px] sm:min-h-[520px] rounded-sm overflow-hidden shadow-2xl border border-[#B89555]/30"
             >
               <img
-                src={heroCol.bannerImage}
+                src={getImageUrl(heroCol.bannerImage || heroCol.coverImage, { width: 1000 })}
                 alt={heroCol.title}
                 className="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/90 via-[#292522]/40 to-transparent" />
 
@@ -98,9 +100,11 @@ export default function FeaturedCollections() {
               className="group relative block w-full h-[250px] rounded-sm overflow-hidden shadow-lg border border-[#B89555]/30 flex-1"
             >
               <img
-                src={folkCol.coverImage}
+                src={getImageUrl(folkCol.coverImage || folkCol.bannerImage, { width: 700 })}
                 alt={folkCol.title}
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/85 via-[#292522]/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-[#F8F4EA] space-y-1.5">
@@ -122,9 +126,11 @@ export default function FeaturedCollections() {
               className="group relative block w-full h-[250px] rounded-sm overflow-hidden shadow-lg border border-[#B89555]/30 flex-1"
             >
               <img
-                src={sacredCol.coverImage}
+                src={getImageUrl(sacredCol.coverImage || sacredCol.bannerImage, { width: 700 })}
                 alt={sacredCol.title}
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/85 via-[#292522]/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-[#F8F4EA] space-y-1.5">
@@ -149,9 +155,11 @@ export default function FeaturedCollections() {
             className="group relative block w-full h-[240px] rounded-sm overflow-hidden shadow-md border border-[#B89555]/20"
           >
             <img
-              src={natureCol.bannerImage}
+              src={getImageUrl(natureCol.bannerImage || natureCol.coverImage, { width: 700 })}
               alt={natureCol.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/90 via-[#292522]/40 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-[#F8F4EA]">
@@ -172,9 +180,11 @@ export default function FeaturedCollections() {
             className="group relative block w-full h-[240px] rounded-sm overflow-hidden shadow-md border border-[#B89555]/20"
           >
             <img
-              src={contemporaryCol.bannerImage}
+              src={getImageUrl(contemporaryCol.bannerImage || contemporaryCol.coverImage, { width: 700 })}
               alt={contemporaryCol.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/90 via-[#292522]/40 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-[#F8F4EA]">

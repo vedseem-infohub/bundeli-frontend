@@ -43,7 +43,7 @@ export default function Footer() {
     }
     setError("");
     setSubscribed(true);
-    addToast("Welcome to the Bundeli Kalavrat collector circle!");
+    addToast("Welcome to the Bundelikalavritt collector circle!");
   };
 
   return (
@@ -85,7 +85,7 @@ export default function Footer() {
               </div>
               <div>
                 <span className="font-serif text-xl font-bold tracking-[0.1em] text-[#F8F4EA] block leading-none">
-                  BUNDELI KALAVRAT
+                  Bundelikalavritt
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89555] font-semibold mt-1 block">
                   Heritage Art Gallery & Atelier
@@ -94,7 +94,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs text-[#E9DFCD]/80 leading-relaxed max-w-sm">
-              Bundeli Kalavrat celebrates the timeless artistic heritage of Bundelkhand—from the sacred frescoes of Orchha and Datia palaces to the living Sanjhi wall reliefs of Chhatarpur and lost-wax bronze sculptures of Tikamgarh.
+              Bundelikalavritt celebrates the timeless artistic heritage of Bundelkhand—from the sacred frescoes of Orchha and Datia palaces to the living Sanjhi wall reliefs of Chhatarpur and lost-wax bronze sculptures of Tikamgarh.
             </p>
 
             <div className="space-y-2 text-xs text-[#E9DFCD]/75 pt-2">
@@ -352,7 +352,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Payment Security */}
         <div className="border-t border-[#F8F4EA]/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#E9DFCD]/60 space-y-4 sm:space-y-0">
           <p>
-            © {new Date().getFullYear()} Bundeli Kalavrat. All rights reserved. Dedicated to the living traditions of Bundelkhand.
+            © {new Date().getFullYear()} Bundelikalavritt. All rights reserved. Dedicated to the living traditions of Bundelkhand.
           </p>
           <div className="flex items-center space-x-6 text-[11px]">
             <span>Orchha • Datia • Chhatarpur • Khajuraho</span>

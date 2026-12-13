@@ -41,7 +41,7 @@ export default function WhyChooseUs() {
             <span className="w-6 h-px bg-[#682C2C]" />
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#292522]">
-            Why Choose Bundeli Kalavrat
+            Why Choose Bundelikalavritt
           </h2>
         </div>
 

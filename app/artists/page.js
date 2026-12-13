@@ -143,9 +143,15 @@ export default function ArtistsPage() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-4">
                     <img
-                      src={getImageUrl(artist.avatar || artist.image)}
+                      src={getImageUrl(artist.avatar || artist.image, {
+                        width: 240,
+                        height: 240,
+                        crop: "c_fill,g_auto",
+                      })}
                       alt={artist.name}
                       className="w-20 h-20 rounded-full object-cover border-2 border-[#B89555]/50 shrink-0 group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div>
                       <h3 className="font-serif text-xl font-bold text-[#292522] group-hover:text-[#682C2C] transition-colors">

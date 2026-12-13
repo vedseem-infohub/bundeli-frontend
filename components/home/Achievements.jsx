@@ -195,7 +195,7 @@ export default function Achievements() {
                 “Art is not merely acquired; it is a sacred guardianship of human soul and heritage.”
               </h3>
               <p className="font-sans text-xs sm:text-sm text-[#E9DFCD]/80 font-light mt-2 leading-relaxed">
-                Every collector holding a Bundeli Kalavrat piece is directly enabling the survival of ancient Central Indian court atelier traditions for another century.
+                Every collector holding a Bundelikalavritt piece is directly enabling the survival of ancient Central Indian court atelier traditions for another century.
               </p>
             </div>
 

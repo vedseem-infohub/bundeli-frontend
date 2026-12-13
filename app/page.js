@@ -39,7 +39,7 @@ export default function HomePage() {
       {/* Section 9: Patron Reviews & Testimonials with Review Form */}
       <ReviewsSection />
 
-      {/* Section 10: Why Choose Bundeli Kalavrat */}
+      {/* Section 10: Why Choose Bundelikalavritt */}
       <WhyChooseUs />
     </div>
   );

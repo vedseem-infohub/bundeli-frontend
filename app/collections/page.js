@@ -101,9 +101,11 @@ export default function CollectionsPage() {
                     }`}
                   >
                     <img
-                      src={getImageUrl(col.bannerImage || col.coverImage)}
+                      src={getImageUrl(col.bannerImage || col.coverImage, { width: 800 })}
                       alt={col.title}
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <span className="absolute top-3 left-3 bg-[#682C2C] text-[#F8F4EA] text-[10px] uppercase font-semibold tracking-wider px-3 py-1">
                       {col.artworkCount} Curated {col.artworkCount === 1 ? "Piece" : "Pieces"}

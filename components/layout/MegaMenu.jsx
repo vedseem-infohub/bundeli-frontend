@@ -108,9 +108,11 @@ export function ShopMegaMenu({ onClose }) {
             >
               <div className="relative aspect-16/10 overflow-hidden rounded-sm mb-3">
                 <img
-                  src={getImageUrl(featuredArtwork.images || featuredArtwork.image)}
+                  src={getImageUrl(featuredArtwork.images || featuredArtwork.image, { width: 500 })}
                   alt={featuredArtwork.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="absolute top-2 left-2 bg-[#682C2C] text-[#F8F4EA] text-[10px] uppercase font-semibold px-2 py-0.5">
                   Featured
@@ -187,9 +189,11 @@ export function CollectionsMegaMenu({ onClose }) {
             >
               <div className="relative aspect-4/3 overflow-hidden rounded-sm mb-2.5">
                 <img
-                  src={getImageUrl(col.coverImage || col.bannerImage)}
+                  src={getImageUrl(col.coverImage || col.bannerImage, { width: 400 })}
                   alt={col.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
                 />
                 {col.artworkCount !== undefined && (
                   <span className="absolute bottom-1.5 right-1.5 bg-[#292522]/80 text-[#F8F4EA] text-[10px] px-1.5 py-0.5 rounded-xs">

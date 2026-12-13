@@ -48,7 +48,7 @@ export default function MobileDrawer({ isOpen, onClose, cartCount, wishlistCount
             </div>
             <div>
               <span className="font-serif font-bold text-base tracking-wider text-[#682C2C] block leading-tight">
-                BUNDELI KALAVRAT
+                Bundelikalavritt
               </span>
               <span className="text-[9px] uppercase tracking-widest text-[#B89555] block">
                 Heritage Art Gallery

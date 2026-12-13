@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
+import { getImageUrl } from "@/lib/api";
 import { X, Trash2, ArrowRight, ShieldCheck, Sparkles, Palette } from "lucide-react";
 
 // Crisp WhatsApp SVG Icon
@@ -105,9 +106,11 @@ export default function CartDrawer() {
             cart.map((item) => (
               <div key={item.artwork.id} className="pt-4 first:pt-0 flex gap-4">
                 <img
-                  src={item.artwork.images[0]}
+                  src={getImageUrl(item.artwork.images || item.artwork.image, { width: 240 })}
                   alt={item.artwork.title}
                   className="w-20 h-24 object-cover rounded-sm border border-[#B89555]/30 shrink-0"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="flex-1 flex flex-col justify-between min-w-0">
                   <div>

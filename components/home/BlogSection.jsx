@@ -63,7 +63,7 @@ export default function BlogSection() {
         {/* 3 Editorial Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {articles.map((article, idx) => {
-            const articleImg = getImageUrl(article.coverImage || article.image || article);
+            const articleImg = getImageUrl(article.coverImage || article.image || article, { width: 650 });
             return (
               <article
                 key={article._id || article.id || article.slug || idx}
@@ -79,6 +79,7 @@ export default function BlogSection() {
                     alt={article.title}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/60 via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 bg-[#682C2C] text-[#F8F4EA] text-[10px] font-sans uppercase font-semibold tracking-wider px-2.5 py-0.5 border border-[#B89555]/40 shadow-xs">

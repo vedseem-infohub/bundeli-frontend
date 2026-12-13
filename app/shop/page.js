@@ -333,7 +333,7 @@ export default function ShopPage() {
       fallback={
         <div className="py-24 text-center">
           <div className="w-8 h-8 border-2 border-[#682C2C] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="font-serif text-sm text-[#292522]">Loading Bundeli Kalavrat Archive...</p>
+          <p className="font-serif text-sm text-[#292522]">Loading Bundelikalavritt Archive...</p>
         </div>
       }
     >

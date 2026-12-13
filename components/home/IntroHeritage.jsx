@@ -13,9 +13,11 @@ export default function IntroHeritage() {
           <div className="lg:col-span-6 relative">
             <div className="relative aspect-4/5 w-full rounded-sm overflow-hidden shadow-2xl border-2 border-[#B89555]/30">
               <img
-                src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=85"
+                src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=900&q=80"
                 alt="Master artisan painting Bundelkhand miniature"
                 className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/60 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-[#F8F4EA]">
@@ -56,7 +58,7 @@ export default function IntroHeritage() {
             </p>
 
             <p className="text-sm text-[#292522]/75 leading-relaxed">
-              Bundeli Kalavrat was founded to preserve these endangered classical masterworks. We bridge generations of reclusive master artisans in Tikamgarh, Chhatarpur, Datia, and Orchha directly with international collectors and interior architects, ensuring that every piece remains authentically handcrafted, ethical, and immortal.
+              Bundelikalavritt was founded to preserve these endangered classical masterworks. We bridge generations of reclusive master artisans in Tikamgarh, Chhatarpur, Datia, and Orchha directly with international collectors and interior architects, ensuring that every piece remains authentically handcrafted, ethical, and immortal.
             </p>
 
             {/* Cultural highlights */}

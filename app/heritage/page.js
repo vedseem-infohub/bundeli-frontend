@@ -21,9 +21,11 @@ export default function HeritagePage() {
       <div className="relative py-24 lg:py-36 bg-[#292522] text-[#F8F4EA] overflow-hidden border-b border-[#B89555]/30">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=2000&q=90"
+            src="https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=1400&q=80"
             alt="Palace chhatris of Orchha at sunset"
             className="w-full h-full object-cover opacity-35"
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#292522] via-[#292522]/80 to-transparent" />
         </div>
@@ -53,7 +55,7 @@ export default function HeritagePage() {
 
       {/* Main Story Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-24">
-        {/* Section 1: The Inspiration Behind Bundeli Kalavrat */}
+        {/* Section 1: The Inspiration Behind Bundelikalavritt */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#682C2C] flex items-center gap-2">
@@ -64,19 +66,21 @@ export default function HeritagePage() {
               A Sanctuary for Living Traditions
             </h2>
             <p className="text-sm text-[#292522]/80 leading-relaxed font-light">
-              Bundeli Kalavrat was conceived in the shadow of Orchha&apos;s seventeenth-century Jahangir Mahal. Witnessing the exquisite frescoes of celestial assemblies and courtly rasas—and learning that the descendants of those court painters still live quietly in neighboring hamlets—we resolved to create a global stage for their mastery.
+              Bundelikalavritt was conceived in the shadow of Orchha&apos;s seventeenth-century Jahangir Mahal. Witnessing the exquisite frescoes of celestial assemblies and courtly rasas—and learning that the descendants of those court painters still live quietly in neighboring hamlets—we resolved to create a global stage for their mastery.
             </p>
             <p className="text-sm text-[#292522]/80 leading-relaxed font-light">
-              Too often, traditional Indian art has been categorized merely as souvenir craft. Bundeli Kalavrat restores these works to their rightful status as fine art masterpieces worthy of the world&apos;s finest private collections and international museums.
+              Too often, traditional Indian art has been categorized merely as souvenir craft. Bundelikalavritt restores these works to their rightful status as fine art masterpieces worthy of the world&apos;s finest private collections and international museums.
             </p>
           </div>
 
           <div className="lg:col-span-6">
             <div className="relative aspect-4/3 rounded-sm overflow-hidden shadow-2xl border-2 border-[#B89555]/30">
               <img
-                src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=85"
+                src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=900&q=80"
                 alt="Classical Bundeli fresco art"
                 className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -121,7 +125,13 @@ export default function HeritagePage() {
                 className="bg-[#F4EFE6] rounded-sm overflow-hidden border border-[#B89555]/20 shadow-art p-5 space-y-3"
               >
                 <div className="aspect-4/3 rounded-xs overflow-hidden mb-3">
-                  <img src={pillar.img} alt={pillar.title} className="w-full h-full object-cover" />
+                  <img
+                    src={pillar.img}
+                    alt={pillar.title}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#292522]">{pillar.title}</h3>
                 <p className="text-xs text-[#292522]/70 leading-relaxed">{pillar.desc}</p>

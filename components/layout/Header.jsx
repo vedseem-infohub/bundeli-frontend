@@ -81,7 +81,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B89555] animate-pulse" />
             <span className="font-light">
-              Welcome to <strong className="font-semibold text-[#B89555]">Bundeli Kalavrat</strong> — Authentic Indian Art & Heritage
+              Welcome to <strong className="font-semibold text-[#B89555]">Bundelikalavritt</strong> — Authentic Indian Art & Heritage
             </span>
           </div>
 
@@ -110,8 +110,8 @@ export default function Header() {
       {/* Main Navigation Bar */}
       <div
         className={`w-full transition-all duration-300 ${isScrolled
-            ? "bg-[#F8F4EA]/95 backdrop-blur-md shadow-md py-3 border-b border-[#B89555]/20"
-            : "bg-[#F8F4EA] py-4 border-b border-[#B89555]/20"
+          ? "bg-[#F8F4EA]/95 backdrop-blur-md shadow-md py-3 border-b border-[#B89555]/20"
+          : "bg-[#F8F4EA] py-4 border-b border-[#B89555]/20"
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -148,7 +148,7 @@ export default function Header() {
 
             <div className="flex flex-col">
               <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.12em] text-[#682C2C] leading-none group-hover:text-[#4A1B1B] transition-colors">
-                BUNDELI KALAVRAT
+                Bundelikalavritt
               </span>
               <span className="text-[9px] uppercase tracking-[0.25em] text-[#B89555] font-semibold mt-1">
                 Heritage Art Gallery
@@ -176,8 +176,8 @@ export default function Header() {
                   <Link
                     href={link.href}
                     className={`px-3 py-1.5 text-xs font-serif uppercase tracking-widest transition-all flex items-center gap-1 ${isActive
-                        ? "text-[#682C2C] font-bold border-b-2 border-[#682C2C]"
-                        : "text-[#292522] hover:text-[#682C2C]"
+                      ? "text-[#682C2C] font-bold border-b-2 border-[#682C2C]"
+                      : "text-[#292522] hover:text-[#682C2C]"
                       }`}
                   >
                     <span>{link.name}</span>
@@ -321,7 +321,7 @@ export default function Header() {
                   )}
                   <div className="border-t border-[#B89555]/15 mt-1 pt-1.5 px-4 pb-1">
                     <span className="block text-[10px] text-[#292522]/50 italic">
-                      Bundeli Kalavrat Concierge • Orchha
+                      Bundelikalavritt Concierge • Orchha
                     </span>
                   </div>
                 </div>

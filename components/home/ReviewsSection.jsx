@@ -109,7 +109,7 @@ export default function ReviewsSection() {
           year: "numeric",
         }),
         comment: comment.trim(),
-        artworkTitle: artworkTitle.trim() || "Bundeli Kalavrat Commission",
+        artworkTitle: artworkTitle.trim() || "Bundelikalavritt Commission",
         verified: true,
       };
 
@@ -210,11 +210,10 @@ export default function ReviewsSection() {
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
-                    className={`w-4 h-4 ${
-                      i < Math.floor(Number(averageRating))
+                    className={`w-4 h-4 ${i < Math.floor(Number(averageRating))
                         ? "fill-[#B89555] text-[#B89555]"
                         : "text-[#B89555]/40"
-                    }`}
+                      }`}
                   />
                 ))}
               </div>
@@ -256,33 +255,30 @@ export default function ReviewsSection() {
                 <button
                   type="button"
                   onClick={() => setFilterRating("all")}
-                  className={`text-xs px-3 py-1.5 rounded-sm font-sans transition-colors ${
-                    filterRating === "all"
+                  className={`text-xs px-3 py-1.5 rounded-sm font-sans transition-colors ${filterRating === "all"
                       ? "bg-[#682C2C] text-[#F8F4EA] font-semibold"
                       : "bg-[#F4EFE6] text-[#292522] hover:bg-[#E9DFCD]"
-                  }`}
+                    }`}
                 >
                   All ({reviews.length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilterRating("5")}
-                  className={`text-xs px-3 py-1.5 rounded-sm font-sans transition-colors ${
-                    filterRating === "5"
+                  className={`text-xs px-3 py-1.5 rounded-sm font-sans transition-colors ${filterRating === "5"
                       ? "bg-[#682C2C] text-[#F8F4EA] font-semibold"
                       : "bg-[#F4EFE6] text-[#292522] hover:bg-[#E9DFCD]"
-                  }`}
+                    }`}
                 >
                   5 Stars ({fiveStarCount})
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilterRating("4")}
-                  className={`text-xs px-3 py-1.5 rounded-sm font-sans transition-colors ${
-                    filterRating === "4"
+                  className={`text-xs px-3 py-1.5 rounded-sm font-sans transition-colors ${filterRating === "4"
                       ? "bg-[#682C2C] text-[#F8F4EA] font-semibold"
                       : "bg-[#F4EFE6] text-[#292522] hover:bg-[#E9DFCD]"
-                  }`}
+                    }`}
                 >
                   4 Stars ({reviews.filter((r) => r.rating === 4).length})
                 </button>
@@ -305,11 +301,10 @@ export default function ReviewsSection() {
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className={`w-4 h-4 ${
-                          i < rev.rating
+                        className={`w-4 h-4 ${i < rev.rating
                             ? "fill-[#B89555] text-[#B89555]"
                             : "text-[#B89555]/30"
-                        }`}
+                          }`}
                       />
                     ))}
                   </div>
@@ -399,7 +394,7 @@ export default function ReviewsSection() {
                 SHARE YOUR PATRON EXPERIENCE
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#292522]">
-                Leave Your Review for Bundeli Kalavrat
+                Leave Your Review for Bundelikalavritt
               </h3>
               <p className="text-xs sm:text-sm text-[#72765A] font-sans max-w-lg mx-auto">
                 Have you commissioned a masterpiece or experienced our regional atelier craftsmanship? We welcome your authentic feedback and patron review.
@@ -451,11 +446,10 @@ export default function ReviewsSection() {
                         aria-label={`Rate ${starValue} out of 5 stars`}
                       >
                         <Star
-                          className={`w-7 h-7 sm:w-8 sm:h-8 transition-colors ${
-                            isFilled
+                          className={`w-7 h-7 sm:w-8 sm:h-8 transition-colors ${isFilled
                               ? "fill-[#B89555] text-[#B89555]"
                               : "text-[#B89555]/30 hover:text-[#B89555]/70"
-                          }`}
+                            }`}
                         />
                       </button>
                     );

@@ -82,7 +82,7 @@ export default function JournalArticlePage() {
     );
   }
 
-  const coverImg = getImageUrl(article.coverImage || article.image);
+  const coverImg = getImageUrl(article.coverImage || article.image, { width: 1400 });
 
   return (
     <article className="py-8 lg:py-16 bg-[#F8F4EA] min-h-screen">
@@ -142,6 +142,8 @@ export default function JournalArticlePage() {
             src={coverImg}
             alt={article.title}
             className="w-full h-full object-cover"
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
 

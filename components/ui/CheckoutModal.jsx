@@ -67,7 +67,7 @@ export default function CheckoutModal() {
           <div className="flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-[#682C2C]" />
             <h3 className="font-serif text-lg font-bold text-[#292522] tracking-wide">
-              {step === 3 ? "Order Confirmed" : "Bundeli Kalavrat Private Checkout"}
+              {step === 3 ? "Order Confirmed" : "Bundelikalavritt Private Checkout"}
             </h3>
           </div>
           <button
@@ -234,11 +234,10 @@ export default function CheckoutModal() {
                   ].map((opt) => (
                     <label
                       key={opt.id}
-                      className={`block p-3 border rounded-sm cursor-pointer transition-all ${
-                        formData.deliveryOption === opt.id
+                      className={`block p-3 border rounded-sm cursor-pointer transition-all ${formData.deliveryOption === opt.id
                           ? "border-[#682C2C] bg-[#F4EFE6]"
                           : "border-[#B89555]/30 hover:border-[#B89555]"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
@@ -273,11 +272,10 @@ export default function CheckoutModal() {
                   ].map((p) => (
                     <label
                       key={p.id}
-                      className={`flex items-center justify-between p-3 border rounded-sm cursor-pointer transition-all ${
-                        formData.paymentOption === p.id
+                      className={`flex items-center justify-between p-3 border rounded-sm cursor-pointer transition-all ${formData.paymentOption === p.id
                           ? "border-[#682C2C] bg-[#F4EFE6]"
                           : "border-[#B89555]/30 hover:border-[#B89555]"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-2">
                         <input

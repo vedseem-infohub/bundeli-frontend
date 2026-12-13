@@ -69,9 +69,11 @@ export default function JournalSection() {
             >
               <Link href={`/journal/${article.slug}`} className="block relative aspect-16/10 w-full overflow-hidden bg-[#E9DFCD]">
                 <img
-                  src={article.coverImage}
+                  src={getImageUrl(article.coverImage || article.image || article, { width: 650 })}
                   alt={article.title}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="absolute top-3 left-3 bg-[#682C2C] text-[#F8F4EA] text-[10px] uppercase font-semibold tracking-wider px-2.5 py-0.5">
                   {article.category}
